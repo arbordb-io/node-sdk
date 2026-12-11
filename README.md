@@ -14,13 +14,13 @@ Node.js 20 or later. No runtime dependencies. ESM and CommonJS.
 ## Install
 
 ```sh
-npm install @apextinc/arbordb
+npm install @arbordb-io/arbordb
 ```
 
 ## Example
 
 ```ts
-import { connect, queryTerms, tokenize } from "@apextinc/arbordb";
+import { connect, queryTerms, tokenize } from "@arbordb-io/arbordb";
 
 // One client per process and namespace: it pools connections.
 const client = await connect({
@@ -122,7 +122,7 @@ recall.
 `MockClient` implements the same `Client` interface:
 
 ```ts
-import { MockClient } from "@apextinc/arbordb";
+import { MockClient } from "@arbordb-io/arbordb";
 
 const client = new MockClient({
   search: async () => ({

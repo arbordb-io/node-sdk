@@ -1,9 +1,16 @@
 {
-  "name": "@apextinc/arbordb",
+  "name": "@arbordb-io/arbordb",
   "version": "0.1.0",
   "description": "Node.js client for ArborDB",
-  "private": true,
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arbordb-io/node-sdk.git"
+  },
+  "homepage": "https://github.com/arbordb-io/node-sdk#readme",
+  "bugs": {
+    "url": "https://github.com/arbordb-io/node-sdk/issues"
+  },
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
@@ -36,11 +43,15 @@
     "build": "tsup",
     "pretest": "tsc -p tsconfig.test.json",
     "test": "node --test --test-reporter=spec \".test-build/test/*.test.js\"",
-    "verify": "npm run typecheck && npm run build && npm test"
+    "verify": "npm run typecheck && npm run build && npm test",
+    "prepublishOnly": "npm run verify"
   },
   "devDependencies": {
     "@types/node": "^20.19.43",
     "tsup": "^8.5.1",
     "typescript": "~5.9"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
